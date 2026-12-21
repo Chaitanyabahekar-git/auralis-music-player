@@ -17,7 +17,12 @@ jobs:
       - name: Unzip Auralis project
         run: |
           unzip -o auralis-android-minsdk23.zip
-          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > gradle.properties
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          android.enableJetifier=true
+          org.gradle.jvmargs=-Xmx3584m -XX:MaxMetaspaceSize=768m
+          kotlin.daemon.jvmargs=-Xmx2048m
+          EOF
 
       - uses: actions/setup-java@v4
         with:
